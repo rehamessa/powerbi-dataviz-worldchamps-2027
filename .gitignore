@@ -1,5 +1,7 @@
-# Contest dataset (Microsoft-provided) - not redistributed
-data/*.xlsx
+# Contest datasets (Microsoft-provided) - not redistributed
+**/data/*.xlsx
+**/data/*.csv
+**/data/*.parquet
 
 # Power BI Project local/cache files
 **/.pbi/localSettings.json
