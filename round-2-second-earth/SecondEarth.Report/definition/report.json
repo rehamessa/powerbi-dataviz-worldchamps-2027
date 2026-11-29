@@ -9,6 +9,15 @@
         "page": "2.3.1"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Second_Earth8738903945277698.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -19,6 +28,19 @@
             "expr": {
               "Literal": {
                 "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
               }
             }
           }
@@ -43,6 +65,16 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "background32891340076909825.png",
+          "path": "background32891340076909825.png",
+          "type": "Image"
+        },
+        {
+          "name": "background7174662041552609.png",
+          "path": "background7174662041552609.png",
+          "type": "Image"
+        },
+        {
           "name": "fabric_16_color22120285643756954.png",
           "path": "fabric_16_color22120285643756954.png",
           "type": "Image"
@@ -56,6 +88,11 @@
           "name": "power-bi-cutie-peek-hires820000240712071.png",
           "path": "power-bi-cutie-peek-hires820000240712071.png",
           "type": "Image"
+        },
+        {
+          "name": "Second_Earth8738903945277698.json",
+          "path": "Second_Earth8738903945277698.json",
+          "type": "CustomTheme"
         }
       ]
     }
