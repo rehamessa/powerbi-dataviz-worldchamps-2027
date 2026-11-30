@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "76bb04d2cbd1131c6051",
   "position": {
-    "x": 21.715931404634116,
-    "y": 97.721691320853509,
+    "x": 48,
+    "y": 254,
     "z": 0,
     "height": 778.15420866605575,
-    "width": 1623.2658724964,
+    "width": 1180,
     "tabOrder": 0
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Shortlist Rank",
-              "nativeQueryRef": "Shortlist Rank"
+              "nativeQueryRef": "#",
+              "displayName": "#"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "FactPlanet.PlanetName",
-              "nativeQueryRef": "PlanetName1"
+              "nativeQueryRef": "Planet",
+              "displayName": "Planet"
             },
             {
               "field": {
@@ -51,25 +53,52 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Radius ± %"
+                  "Property": "ES Bar"
                 }
               },
-              "queryRef": "_Measures.Radius ± %",
-              "nativeQueryRef": "Radius ± %"
+              "queryRef": "_Measures.ES Bar",
+              "nativeQueryRef": " ",
+              "displayName": " "
             },
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactPlanet"
+                        }
+                      },
+                      "Property": "EarthSimilarity"
                     }
                   },
-                  "Property": "Starlight ± %"
+                  "Function": 0
                 }
               },
-              "queryRef": "_Measures.Starlight ± %",
-              "nativeQueryRef": "Starlight ± %"
+              "queryRef": "Sum(FactPlanet.EarthSimilarity)",
+              "nativeQueryRef": "Earth Similarity",
+              "displayName": "Earth Similarity"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactPlanet"
+                        }
+                      },
+                      "Property": "RadiusEarth"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactPlanet.RadiusEarth)",
+              "nativeQueryRef": "Size (Earth = 1)",
+              "displayName": "Size (Earth = 1)"
             },
             {
               "field": {
@@ -83,7 +112,71 @@
                 }
               },
               "queryRef": "_Measures.Radius Status",
-              "nativeQueryRef": "Radius Status"
+              "nativeQueryRef": "Size certainty",
+              "displayName": "Size certainty"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactPlanet"
+                        }
+                      },
+                      "Property": "Insolation"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactPlanet.Insolation)",
+              "nativeQueryRef": "Starlight (Earth = 1)",
+              "displayName": "Starlight (Earth = 1)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Starlight ± %"
+                }
+              },
+              "queryRef": "_Measures.Starlight ± %",
+              "nativeQueryRef": "Starlight ±",
+              "displayName": "Starlight ±"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Distance (ly)"
+                }
+              },
+              "queryRef": "_Measures.Distance (ly)",
+              "nativeQueryRef": "Distance (ly)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "_Measures.Status",
+              "nativeQueryRef": "Status"
             }
           ]
         }
@@ -105,6 +198,221 @@
           }
         ]
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Certainty Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Radius Status"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Status Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Status"
+          }
+        },
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Sum(FactPlanet.EarthSimilarity)"
+          }
+        },
+        {
+          "properties": {
+            "dataBars": {
+              "minValue": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0D"
+                  }
+                }
+              },
+              "maxValue": {
+                "expr": {
+                  "Literal": {
+                    "Value": "1D"
+                  }
+                }
+              },
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'maxColor'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'minColor'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'foreground'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "totalMatchingOption": {
+                "expr": {
+                  "Literal": {
+                    "Value": "1L"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.ES Bar"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "126.57675660339807D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.ES Bar"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },
@@ -193,7 +501,8 @@
             "Property": "Radius ± %"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "3347a9445280381896a6",
@@ -208,7 +517,8 @@
             "Property": "Radius Status"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       },
       {
         "name": "00ce86fd53eed33b4331",
@@ -238,7 +548,8 @@
             "Property": "Starlight ± %"
           }
         },
-        "type": "Advanced"
+        "type": "Advanced",
+        "howCreated": "User"
       }
     ],
     "filterSortOrder": "Custom"

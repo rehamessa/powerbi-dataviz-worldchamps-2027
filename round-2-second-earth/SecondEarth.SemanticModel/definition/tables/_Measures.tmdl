@@ -101,6 +101,82 @@ table _Measures
 		formatString: #,0
 		lineageTag: 7d85dde7-352e-4583-8d9f-03ecabba8e80
 
+	measure 'Top Candidate' =
+			
+			VAR t =
+			    TOPN (
+			        1,
+			        FILTER ( ALL ( FactPlanet ), FactPlanet[IsBaselineCandidate] ),
+			        FactPlanet[Shortlist Score], DESC
+			    )
+			RETURN
+			    MAXX ( t, FactPlanet[PlanetName] )
+		lineageTag: 9b9be056-b080-4b27-9d2c-2be930dfa705
+
+	measure 'Closest Candidate' =
+			
+			VAR t =
+			    TOPN (
+			        1,
+			        FILTER ( ALL ( FactPlanet ), FactPlanet[IsBaselineCandidate] ),
+			        RELATED ( DimStar[DistanceLy] ), ASC
+			    )
+			RETURN
+			    MAXX ( t, FactPlanet[PlanetName] ) & " ("
+			        & FORMAT ( MAXX ( t, RELATED ( DimStar[DistanceLy] ) ), "0.0" )
+			        & " light-years)"
+		lineageTag: eb735124-0514-461d-8270-644d7cfcd723
+
+	measure 'Candidates Estimated Size' =
+			
+			CALCULATE ( [Candidates], FactPlanet[RadiusSource] = "Estimated" )
+		formatString: #,0
+		lineageTag: c8a3cc1c-5b65-463b-b93b-88e9af205c70
+
+	measure 'Shortlist Headline' =
+			
+			[Candidates] & " of " & FORMAT ( [Planets], "#,0" )
+			    & " planets pass our Earth-like test, about 1 in " & [One In N] & ". "
+			    & [Top Candidate] & " ranks first, but " & [Candidates Estimated Size]
+			    & " of the " & [Candidates] & " have a size that was estimated, not measured."
+		lineageTag: 8ad412a0-2aaa-4e2b-8e8b-e5701bdc4ad2
+
+	measure 'Estimated Phrase' =
+			
+			[Candidates Estimated Size] & " of the " & [Candidates]
+		lineageTag: 0a47e5ec-1c8e-4c7c-91cd-dbf6e27b2ee4
+
+	measure Status =
+			
+			IF (
+			    HASONEVALUE ( FactPlanet[PlanetName] ),
+			    IF ( SELECTEDVALUE ( FactPlanet[IsControversial] ), "⚠ Disputed", "Confirmed" )
+			)
+		lineageTag: db929120-03bd-4fe3-b1c3-2080f064a8b0
+
+	measure 'Distance (ly)' =
+			
+			AVERAGEX ( FactPlanet, RELATED ( DimStar[DistanceLy] ) )
+		formatString: #,0
+		lineageTag: e54959e6-61a7-4289-80b5-155671bf0d81
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Certainty Color' =
+			
+			IF ( [Radius Status] = "Estimated", "#FFC857", "#EEF2FF" )
+		lineageTag: e4f66489-9fa3-4607-bac7-7ed958de5433
+
+	measure 'Status Color' =
+			
+			IF ( SELECTEDVALUE ( FactPlanet[IsControversial] ), "#FFC857", "#A9B4D6" )
+		lineageTag: 6c4199bb-08e4-4c9d-a30a-4accb0b36f93
+
+	measure 'ES Bar' = SELECTEDVALUE ( FactPlanet[EarthSimilarity] )
+		lineageTag: 03e8f52b-4359-4e27-b536-31435b6c37b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Column
 		formatString: 0
 		lineageTag: e65964cd-15b3-4c8e-8c3c-b7e528b8a99f
