@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "76bb04d2cbd1131c6051",
+  "position": {
+    "x": 21.715931404634116,
+    "y": 97.721691320853509,
+    "z": 0,
+    "height": 778.15420866605575,
+    "width": 1623.2658724964,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shortlist Rank"
+                }
+              },
+              "queryRef": "_Measures.Shortlist Rank",
+              "nativeQueryRef": "Shortlist Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPlanet"
+                    }
+                  },
+                  "Property": "PlanetName"
+                }
+              },
+              "queryRef": "FactPlanet.PlanetName",
+              "nativeQueryRef": "PlanetName1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Radius ± %"
+                }
+              },
+              "queryRef": "_Measures.Radius ± %",
+              "nativeQueryRef": "Radius ± %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Starlight ± %"
+                }
+              },
+              "queryRef": "_Measures.Starlight ± %",
+              "nativeQueryRef": "Starlight ± %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Radius Status"
+                }
+              },
+              "queryRef": "_Measures.Radius Status",
+              "nativeQueryRef": "Radius Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Shortlist Rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d037532d33ba7b7bf4ca",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactPlanet"
+              }
+            },
+            "Property": "PlanetName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9f75d5d4f2c1c5eb1cc9",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactPlanet"
+              }
+            },
+            "Property": "IsBaselineCandidate"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactPlanet",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "IsBaselineCandidate"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "d906f37ae33c0164d590",
+        "ordinal": 2,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Radius ± %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3347a9445280381896a6",
+        "ordinal": 3,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Radius Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "00ce86fd53eed33b4331",
+        "ordinal": 4,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Shortlist Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ce424ba3accd7fdae485",
+        "ordinal": 5,
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Starlight ± %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

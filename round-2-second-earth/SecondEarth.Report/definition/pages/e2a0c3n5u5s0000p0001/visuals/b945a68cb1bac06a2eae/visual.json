@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b945a68cb1bac06a2eae",
+  "position": {
+    "x": 21.715931404634116,
+    "y": 97.721691320853509,
+    "z": 0,
+    "height": 231.63660164943056,
+    "width": 1384.3906270454247,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Candidates"
+                }
+              },
+              "queryRef": "_Measures.Candidates",
+              "nativeQueryRef": "Candidates"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Planets"
+                }
+              },
+              "queryRef": "_Measures.Planets",
+              "nativeQueryRef": "Planets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Host Stars"
+                }
+              },
+              "queryRef": "_Measures.Host Stars",
+              "nativeQueryRef": "Host Stars"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "In Zone Planets"
+                }
+              },
+              "queryRef": "_Measures.In Zone Planets",
+              "nativeQueryRef": "In Zone Planets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Transit"
+                }
+              },
+              "queryRef": "_Measures.% Transit",
+              "nativeQueryRef": "% Transit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "One In N"
+                }
+              },
+              "queryRef": "_Measures.One In N",
+              "nativeQueryRef": "One In N"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Host Stars"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Planets"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

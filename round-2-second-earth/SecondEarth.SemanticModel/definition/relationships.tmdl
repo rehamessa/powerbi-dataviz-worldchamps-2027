@@ -15,3 +15,7 @@ relationship 7430b763-84b3-4c0c-8215-22d6b4818182
 	fromColumn: FactPlanet.SnapshotDate
 	toColumn: LocalDateTable_4ff5ac37-315b-413e-9e42-c7fc36e36e8a.Date
 
+relationship b0fe4456-5a2f-71a3-245f-bc951101c0d7
+	fromColumn: 'Data Quality'.PlanetKey
+	toColumn: FactPlanet.PlanetKey
+

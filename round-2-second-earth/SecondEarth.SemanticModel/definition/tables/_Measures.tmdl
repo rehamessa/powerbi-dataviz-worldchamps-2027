@@ -1,0 +1,120 @@
+table _Measures
+	lineageTag: 2954289b-aee6-43f0-9ec0-ed417e7128e2
+
+	measure Candidates =
+			
+			CALCULATE (
+			    COUNTROWS ( FactPlanet ),
+			    FactPlanet[IsBaselineCandidate] = TRUE ()
+			)
+		formatString: #,0
+		lineageTag: 7476b4fd-de79-4e98-9593-9a4504759f3b
+
+	measure Planets = COUNTROWS ( FactPlanet )
+		formatString: #,0
+		lineageTag: f852f74e-6034-4625-9388-5166ad9cd85a
+
+	measure 'Host Stars' = DISTINCTCOUNT ( FactPlanet[StarKey] )
+		formatString: #,0
+		lineageTag: 5adb05a6-6a0a-42a9-ae3d-d39db483c1ec
+
+	measure 'In Zone Planets' =
+			
+			CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone" )
+		formatString: 0
+		lineageTag: 93ae5c80-75d1-432d-895e-669d42d80654
+
+	measure '% Transit' =
+			
+			DIVIDE (
+			    CALCULATE ( [Planets], DimDiscovery[DiscoveryMethod] = "Transit" ),
+			    [Planets]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 792c280c-0959-43eb-a48b-a3123ff6af9e
+
+	measure 'One In N' = ROUND ( DIVIDE ( [Planets], [Candidates] ), 0 )
+		formatString: 0
+		lineageTag: 38db6d11-8e9d-4ff8-a59e-5ddbbe3ab5c2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Shortlist Rank' =
+			
+			IF (
+			    HASONEVALUE ( FactPlanet[PlanetName] )
+			        && SELECTEDVALUE ( FactPlanet[IsBaselineCandidate] ),
+			    RANKX (
+			        FILTER ( ALL ( FactPlanet ), FactPlanet[IsBaselineCandidate] ),
+			        CALCULATE ( MAX ( FactPlanet[Shortlist Score] ) ),
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: e49ef9b5-6f18-408a-b01f-31648990887e
+
+	measure 'Radius ± %' =
+			
+			VAR v = SELECTEDVALUE ( FactPlanet[RadiusEarth] )
+			VAR u = SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )
+			VAR l = SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )
+			RETURN
+			    IF ( NOT ISBLANK ( u ) && NOT ISBLANK ( l ), DIVIDE ( ( u - l ) / 2, v ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 885b89bc-d08f-46eb-9362-aaa2bebfed3f
+
+	measure 'Starlight ± %' =
+			
+			VAR v = SELECTEDVALUE ( FactPlanet[Insolation] )
+			VAR u = SELECTEDVALUE ( FactPlanet[InsolationUpper] )
+			VAR l = SELECTEDVALUE ( FactPlanet[InsolationLower] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( u ) && NOT ISBLANK ( l ) && NOT ( u = 0 && l = 0 ),
+			        DIVIDE ( ( u - l ) / 2, v )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3c6ae7c3-59ca-4ada-bf28-412448cbf16f
+
+	measure 'Radius Status' =
+			
+			VAR s = SELECTEDVALUE ( FactPlanet[RadiusSource] )
+			VAR p = [Radius ± %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        s = "Measured" && NOT ISBLANK ( p ), "± " & FORMAT ( p, "0.0%" ),
+			        s = "Estimated", "Estimated",
+			        s
+			    )
+		lineageTag: eb04c2c6-1419-4fc5-9087-0bca1f21145e
+
+	measure Records = COUNTROWS ( 'Data Quality' )
+		formatString: #,0
+		lineageTag: 3cde93d2-1fd5-4f5b-874c-20e13d1ff7a6
+
+	measure 'Unknown Zone Planets' =
+			
+			CALCULATE ( [Planets], FactPlanet[HZStatus] = "Unknown" )
+		formatString: #,0
+		lineageTag: 7d85dde7-352e-4583-8d9f-03ecabba8e80
+
+	column Column
+		formatString: 0
+		lineageTag: e65964cd-15b3-4c8e-8c3c-b7e528b8a99f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 00dab72e167f466eaa314ab8217eae18
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

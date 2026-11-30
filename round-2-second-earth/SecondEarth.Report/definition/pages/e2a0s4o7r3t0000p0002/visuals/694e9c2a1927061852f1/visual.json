@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "694e9c2a1927061852f1",
+  "position": {
+    "x": 22.6415852861857,
+    "y": 615.43945459722943,
+    "z": 1,
+    "height": 465.18166133436068,
+    "width": 1621.960836864939,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Field"
+                }
+              },
+              "queryRef": "Data Quality.Field",
+              "nativeQueryRef": "Field",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Source"
+                }
+              },
+              "queryRef": "Data Quality.Source",
+              "nativeQueryRef": "Source"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Records"
+                }
+              },
+              "queryRef": "_Measures.Records",
+              "nativeQueryRef": "Records"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Records"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "730daa9b6a1b9e0ed01b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Records"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3f0595153cb39c187670",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Field"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8983c386f386b43bd190",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Source"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
