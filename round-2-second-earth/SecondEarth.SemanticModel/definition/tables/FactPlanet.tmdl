@@ -7,7 +7,7 @@ table FactPlanet
 		isHidden
 		formatString: 0
 		lineageTag: f859c044-2d8d-445c-b809-22bc1f36fe04
-		summarizeBy: count
+		summarizeBy: none
 		sourceColumn: PlanetKey
 
 		annotation SummarizationSetBy = Automatic
@@ -357,6 +357,27 @@ table FactPlanet
 		sourceColumn: EarthSimilarity
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Shortlist Score' =
+			
+			IF (
+			    FactPlanet[IsBaselineCandidate],
+			    FactPlanet[EarthSimilarity]
+			        + IF ( FactPlanet[IsControversial], 0, 1 )
+			        + SWITCH (
+			            FactPlanet[CandidateConfidence],
+			            "High", 0.0003,
+			            "Medium", 0.0002,
+			            "Low", 0.0001,
+			            0
+			        )
+			)
+		lineageTag: 2f33666e-0af8-4f2a-9dfc-247f254da47e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition FactPlanet = m
 		mode: import

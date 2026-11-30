@@ -1,0 +1,65 @@
+table 'Data Quality'
+	lineageTag: fc728e75-563c-491b-9015-aa345d96e302
+
+	column PlanetKey
+		formatString: 0
+		lineageTag: 1fc06ffd-7978-48f5-83db-800c89923261
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [PlanetKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Field
+		lineageTag: f12dcdb9-fd2b-4aab-81d6-051536eee222
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Field]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		lineageTag: 2fedf653-49cc-4d60-b03f-8dfef53e2452
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Source]
+		sortByColumn: 'Source Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Order'
+		formatString: 0
+		lineageTag: c49aca9c-3941-4772-afb5-6fd5a8e9269f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Source Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Quality' = calculated
+		mode: import
+		source =
+				
+				VAR _rows =
+				    UNION (
+				        SELECTCOLUMNS ( FactPlanet, "PlanetKey", FactPlanet[PlanetKey], "Field", "Size (radius)", "Source", FactPlanet[RadiusSource] ),
+				        SELECTCOLUMNS ( FactPlanet, "PlanetKey", FactPlanet[PlanetKey], "Field", "Mass", "Source", FactPlanet[MassSource] ),
+				        SELECTCOLUMNS ( FactPlanet, "PlanetKey", FactPlanet[PlanetKey], "Field", "Starlight", "Source", FactPlanet[InsolationSource] )
+				    )
+				RETURN
+				    ADDCOLUMNS (
+				        _rows,
+				        "Source Order",
+				            SWITCH (
+				                [Source],
+				                "Measured", 1,
+				                "Estimated", 2,
+				                "Upper limit", 3,
+				                "Lower limit", 4,
+				                "Missing", 5,
+				                6
+				            )
+				    )
+
+	annotation PBI_Id = 88e6deebeccc47bfb6c38538bbce81d0
+
