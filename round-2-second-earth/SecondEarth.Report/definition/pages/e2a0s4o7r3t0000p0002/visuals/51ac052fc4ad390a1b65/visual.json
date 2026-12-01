@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "51ac052fc4ad390a1b65",
+  "position": {
+    "x": 48,
+    "y": 84,
+    "z": 3005,
+    "height": 35,
+    "width": 900,
+    "tabOrder": 3005
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Where should the telescope look first, and how sure can we be?",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#7a84ad"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

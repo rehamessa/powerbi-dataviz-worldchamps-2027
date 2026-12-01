@@ -1,0 +1,37 @@
+table 'Definition Steps'
+	lineageTag: 875b6a46-a03b-466b-a32c-a177d020db8b
+
+	column Step
+		lineageTag: a44a823b-0855-423d-8afe-6277e79b5cda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: 4cfecf0b-0621-4a50-86d8-2d8368ad39e4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Definition Steps' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Step", STRING, "Order", INTEGER,
+				    {
+				        { "All confirmed planets", 1 },
+				        { "① In the habitable zone", 2 },
+				        { "② Rocky size (0.5–1.6 × Earth)", 3 },
+				        { "Not disputed", 4 }
+				    }
+				)
+
+	annotation PBI_Id = af7a6c38481444bea891cb42ffedc3ec
+

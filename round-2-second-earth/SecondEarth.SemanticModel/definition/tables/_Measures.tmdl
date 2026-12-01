@@ -177,6 +177,43 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'In Zone Gas Giants' =
+			
+			CALCULATE (
+			    [Planets],
+			    FactPlanet[HZStatus] = "In zone",
+			    FactPlanet[SizeClass] = "Gas giant"
+			)
+		formatString: 0
+		lineageTag: 5435dca6-30c6-4a6a-a369-e7cda28935d0
+
+	measure 'Definition Text' =
+			
+			"A planet must pass both tests. Test 1: it sits in its star's habitable zone ("
+			    & FORMAT ( [In Zone Planets], "#,0" ) & " of " & FORMAT ( [Planets], "#,0" )
+			    & " planets pass). Test 2: it is rocky size, 0.5–1.6 × Earth ("
+			    & [Candidates] & " pass; " & [In Zone Gas Giants]
+			    & " of the others are gas giants). We rank them by Earth Similarity, a score of size and starlight where Earth = 1."
+		lineageTag: df6dcbe7-d623-4807-8562-dbd7b9c66695
+
+	measure 'Disputed Candidates' =
+			
+			CALCULATE ( [Candidates], FactPlanet[IsControversial] = TRUE () )
+		formatString: 0
+		lineageTag: b5f9afc8-f1c4-45a6-b359-d6ed752e10c1
+
+	measure 'Funnel Value' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Definition Steps'[Order] ),
+			    1, [Planets],
+			    2, [In Zone Planets],
+			    3, [Candidates],
+			    4, [Candidates] - [Disputed Candidates]
+			)
+		formatString: #,0
+		lineageTag: 45a10321-8bfd-474e-91f6-f24b679556b0
+
 	column Column
 		formatString: 0
 		lineageTag: e65964cd-15b3-4c8e-8c3c-b7e528b8a99f
