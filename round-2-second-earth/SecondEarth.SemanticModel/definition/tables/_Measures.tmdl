@@ -214,6 +214,32 @@ table _Measures
 		formatString: #,0
 		lineageTag: 45a10321-8bfd-474e-91f6-f24b679556b0
 
+	measure Radius = SELECTEDVALUE ( FactPlanet[RadiusEarth] )
+		lineageTag: 5bff624f-2f52-4fcf-807e-3d68de8e07ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Radius High' =
+			
+			VAR u = SELECTEDVALUE ( FactPlanet[RadiusEarthUpper] )
+			RETURN IF ( NOT ISBLANK ( u ) && u <> 0, [Radius] + u )
+		lineageTag: 4d107fde-19c0-437b-9bb0-1c3b997b014a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Radius Low' =
+			
+			VAR l = SELECTEDVALUE ( FactPlanet[RadiusEarthLower] )
+			RETURN IF ( NOT ISBLANK ( l ) && l <> 0, [Radius] + l )
+		lineageTag: 5cb76054-5639-4b32-b76c-5b9cc8729800
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Radius Bar Color' =
+			
+			IF ( [Radius Status] = "Estimated", "#FFC857", "#2DD4BF" )
+		lineageTag: 65c23e16-68e5-4163-89c7-2fff9e8c1fe9
+
 	column Column
 		formatString: 0
 		lineageTag: e65964cd-15b3-4c8e-8c3c-b7e528b8a99f
