@@ -39,6 +39,40 @@ table DimDiscovery
 		summarizeBy: none
 		sourceColumn: Mission
 
+	column 'Method Group' =
+			
+			SWITCH (
+			    DimDiscovery[DiscoveryMethod],
+			    "Transit", "Transit",
+			    "Radial Velocity", "Radial velocity",
+			    "Microlensing", "Microlensing",
+			    "Imaging", "Direct imaging",
+			    "Other"
+			)
+		lineageTag: 49a229d5-bd2b-4352-8b83-a2335cc0a113
+		summarizeBy: none
+		sortByColumn: 'Method Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Method Order' =
+			
+			SWITCH (
+			    DimDiscovery[DiscoveryMethod],
+			    "Transit", 1,
+			    "Radial Velocity", 2,
+			    "Microlensing", 3,
+			    "Imaging", 4,
+			    5
+			)
+		formatString: 0
+		lineageTag: 592f6c20-accc-4ea6-b829-8d7bbc9b55af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimDiscovery = m
 		mode: import
 		source =

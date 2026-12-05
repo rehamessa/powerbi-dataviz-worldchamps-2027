@@ -3,7 +3,7 @@
   "name": "0815be6b1e96b9db960b",
   "position": {
     "x": 1216.0921586595105,
-    "y": 253.35253305406468,
+    "y": 243.89684513679805,
     "z": 5000,
     "height": 560,
     "width": 655.09726403979585,
@@ -406,7 +406,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Radius in Earth sizes · whiskers = measurement range · yellow = estimated, never measured · dashed lines = Earth size (left) and rocky limit (right)'"
+                  "Value": "'Earth radii · whiskers = measured range · yellow = estimated · dashed = Earth and rocky limit'"
                 }
               }
             },

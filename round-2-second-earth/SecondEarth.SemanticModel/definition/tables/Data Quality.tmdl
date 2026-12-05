@@ -1,6 +1,19 @@
 table 'Data Quality'
 	lineageTag: fc728e75-563c-491b-9015-aa345d96e302
 
+	measure 'First Year' = MIN ( FactPlanet[DiscoveryYear] )
+		formatString: 0
+		lineageTag: 05ec571c-555f-42a2-b9d1-cffd0e34bd12
+
+	measure 'Discovery Title' =
+			
+			VAR py = [Peak Year]
+			VAR pct = CALCULATE ( [% Transit], DimYear[Year] = py )
+			RETURN
+			    "The busiest year, " & py & ", brought " & FORMAT ( [Peak Year Planets], "#,0" )
+			        & " planets, " & FORMAT ( pct, "0%" ) & " of them by the transit method"
+		lineageTag: 587ca567-4a9d-43b6-8692-1850381485d9
+
 	column PlanetKey
 		formatString: 0
 		lineageTag: 1fc06ffd-7978-48f5-83db-800c89923261
