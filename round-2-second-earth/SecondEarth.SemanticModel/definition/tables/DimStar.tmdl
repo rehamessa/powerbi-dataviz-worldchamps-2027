@@ -188,6 +188,18 @@ table DimStar
 		summarizeBy: none
 		sourceColumn: HZModelRange
 
+	column 'Star Group' =
+			
+			IF (
+			    CALCULATE ( COUNTROWS ( FactPlanet ), FactPlanet[IsBaselineCandidate] = TRUE () ) > 0,
+			    "Hosts an Earth-like candidate",
+			    "Other host star"
+			)
+		lineageTag: b88a584b-ebfd-40cb-a7c1-35b8e0cc83bd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimStar = m
 		mode: import
 		source =

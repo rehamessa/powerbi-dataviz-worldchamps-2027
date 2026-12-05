@@ -252,6 +252,47 @@ table _Measures
 			        & "Disputed planets are kept but ranked last, and a blank cell means not reported, not zero."
 		lineageTag: a7201a56-b1ad-4d31-bd19-c2d5393de8c0
 
+	measure 'Peak Year' =
+			
+			MAXX ( TOPN ( 1, VALUES ( DimYear[Year] ), [Planets], DESC ), DimYear[Year] )
+		formatString: 0
+		lineageTag: ef0e8cac-76e1-40fe-a02a-fe9882ea6d0e
+
+	measure 'Peak Year Planets' =
+			
+			VAR py = [Peak Year]
+			RETURN CALCULATE ( [Planets], DimYear[Year] = py )
+		formatString: 0
+		lineageTag: f0bf52dc-cfef-4a75-832b-5560e38c6347
+
+	measure 'Ref Since' = "since " & [First Year]
+		lineageTag: 3b872c63-7573-4871-842e-5e8bd792b642
+
+	measure 'Ref Per Star' = FORMAT ( DIVIDE ( [Planets], [Host Stars] ), "0.0" ) & " planets per star"
+		lineageTag: aff185a0-03fa-4217-af41-7440891bdd66
+
+	measure 'Ref Zone Share' = FORMAT ( DIVIDE ( [In Zone Planets], [Planets] ), "0.0%" ) & " of all planets"
+		lineageTag: a7f75812-05cd-4bfe-ab1f-b481c925e165
+
+	measure 'Ref Transit Count' =
+			
+			FORMAT ( CALCULATE ( [Planets], DimDiscovery[DiscoveryMethod] = "Transit" ), "#,0" ) & " planets"
+		lineageTag: 4c9661de-bb1d-421e-857b-51cf0492af1e
+
+	measure 'Dot Size' =
+			
+			IF ( SELECTEDVALUE ( DimStar[Star Group] ) = "Hosts an Earth-like candidate", 10, 1 )
+		formatString: 0
+		lineageTag: adaa8d58-28bb-4074-b0b3-4872d0d27deb
+
+	measure 'Sky Map Title' =
+			
+			VAR cs = CALCULATE ( DISTINCTCOUNT ( FactPlanet[StarKey] ), FactPlanet[IsBaselineCandidate] = TRUE () )
+			RETURN
+			    "Where in the sky? " & FORMAT ( [Host Stars], "#,0" ) & " host stars, "
+			        & cs & " of them with an Earth-like candidate"
+		lineageTag: 14ccdf31-45ef-4765-b414-51046c6769a5
+
 	column Column
 		formatString: 0
 		lineageTag: e65964cd-15b3-4c8e-8c3c-b7e528b8a99f
