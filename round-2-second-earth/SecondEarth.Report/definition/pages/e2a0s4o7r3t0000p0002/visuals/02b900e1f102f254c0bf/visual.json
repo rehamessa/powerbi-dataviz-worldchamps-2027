@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "02b900e1f102f254c0bf",
   "position": {
-    "x": 1140.0863987432911,
-    "y": 61.528472313129988,
-    "z": 3002,
+    "x": 1216.0921586595105,
+    "y": 43.431862809268232,
+    "z": 2000,
     "height": 191.82406074093467,
-    "width": 765.48658201335252,
-    "tabOrder": 3002
+    "width": 655.09726403979585,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "funnel",
@@ -221,7 +221,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },

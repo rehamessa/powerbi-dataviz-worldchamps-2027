@@ -4,10 +4,10 @@
   "position": {
     "x": 48,
     "y": 28,
-    "z": 3004,
+    "z": 3000,
     "height": 79.625081816991752,
     "width": 707.57743160099494,
-    "tabOrder": 3004
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,8 @@
                     "value": "The Shortlist",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "40pt"
+                      "fontSize": "40pt",
+                      "color": "#ffffff"
                     }
                   }
                 ]
