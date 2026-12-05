@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "df9b7d058d0ca4fae339",
+  "name": "c5f9427c9470a14fac26",
   "position": {
-    "x": 1140.0863987432911,
-    "y": 45.241523759654406,
-    "z": 3003,
-    "height": 30,
-    "width": 584,
-    "tabOrder": 3003
+    "x": 48,
+    "y": 102.26086956521739,
+    "z": 5001,
+    "height": 36,
+    "width": 900,
+    "tabOrder": 5001
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "What we mean by \"Earth-like\"",
+                    "value": "Where should the telescope look first, and how sure can we be?",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "14pt",
-                      "color": "#eef2ff"
+                      "fontSize": "16pt",
+                      "color": "#a9b4d6"
                     }
                   }
                 ]
