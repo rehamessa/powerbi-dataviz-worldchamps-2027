@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fc9515a801aaa8107664",
   "position": {
-    "x": 770.91556486451111,
-    "y": 430.69930619190995,
-    "z": 6,
-    "height": 608,
-    "width": 1150,
-    "tabOrder": 6
+    "x": 1218.3341505116557,
+    "y": 434.31862809268227,
+    "z": 5000,
+    "height": 608.04607932975523,
+    "width": 665.95522974211281,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -50,24 +50,6 @@
             }
           ]
         },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Dot Size"
-                }
-              },
-              "queryRef": "_Measures.Dot Size",
-              "nativeQueryRef": "Dot Size"
-            }
-          ]
-        },
         "X": {
           "projections": [
             {
@@ -87,8 +69,9 @@
                 }
               },
               "queryRef": "DimStar.RA",
-              "nativeQueryRef": "Average of RA",
-              "active": true
+              "nativeQueryRef": "Position east–west (right ascension, °)",
+              "active": true,
+              "displayName": "Position east–west (right ascension, °)"
             }
           ]
         },
@@ -111,7 +94,8 @@
                 }
               },
               "queryRef": "DimStar.Dec",
-              "nativeQueryRef": "Average of Dec"
+              "nativeQueryRef": "Position north–south (declination, °)",
+              "displayName": "Position north–south (declination, °)"
             }
           ]
         }
@@ -139,6 +123,20 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "360D"
                 }
               }
             }
@@ -499,6 +497,103 @@
             ]
           }
         }
+      ],
+      "markers": [
+        {
+          "properties": {
+            "borderWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "DimStar"
+                          }
+                        },
+                        "Property": "Star Group"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Hosts an Earth-like candidate'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "borderWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            },
+            "borderTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "DimStar"
+                          }
+                        },
+                        "Property": "Star Group"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Other host star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -526,7 +621,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Confirmed planets per discovery year, by method'"
+                  "Value": "' Each dot is a star with confirmed planets · the dense patch at upper right is Kepler''s field of view'"
                 }
               }
             }

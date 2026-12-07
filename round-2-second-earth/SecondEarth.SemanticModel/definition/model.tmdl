@@ -1,7 +1,7 @@
 model Model
 	culture: en-CA
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: en-CA
+	sourceQueryCulture: en-US
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects

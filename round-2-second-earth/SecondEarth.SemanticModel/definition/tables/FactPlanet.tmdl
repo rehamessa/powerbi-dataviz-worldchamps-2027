@@ -383,7 +383,7 @@ table FactPlanet
 		mode: import
 		source = ```
 				let
-				    Source = Csv.Document(File.Contents(CsvFolder & "FactPlanet.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("E:\powerbi-dataviz-worldchamps-2027\round-2-second-earth\data\FactPlanet.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {
 				        {"PlanetKey", Int64.Type},
@@ -435,4 +435,6 @@ table FactPlanet
 				```
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

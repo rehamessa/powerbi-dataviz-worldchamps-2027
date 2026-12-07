@@ -28,7 +28,7 @@ table DimYear
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(CsvFolder & "DimYear.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("E:\powerbi-dataviz-worldchamps-2027\round-2-second-earth\data\DimYear.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {
 				        {"Year", Int64.Type},
@@ -37,4 +37,8 @@ table DimYear
 				    }, "en-US")
 				in
 				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
 

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e6a8a92e58031339963d",
   "position": {
-    "x": 48.860845660426754,
-    "y": 439.74761094384081,
-    "z": 5,
-    "height": 608,
-    "width": 1150,
-    "tabOrder": 5
+    "x": 34.881451082076111,
+    "y": 434.31862809268227,
+    "z": 4000,
+    "height": 608.04607932975523,
+    "width": 1149.1347034952219,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "columnChart",
@@ -29,6 +29,21 @@
               "queryRef": "DimYear.Year",
               "nativeQueryRef": "Year",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimYear"
+                    }
+                  },
+                  "Property": "Era"
+                }
+              },
+              "queryRef": "DimYear.Era",
+              "nativeQueryRef": "Era",
+              "active": false
             }
           ]
         },
@@ -92,6 +107,20 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -355,8 +384,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Confirmed planets per discovery year, by method'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Discovery Subtitle"
                 }
               }
             }
