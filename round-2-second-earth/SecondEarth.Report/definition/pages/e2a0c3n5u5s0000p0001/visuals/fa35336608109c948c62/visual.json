@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fa35336608109c948c62",
   "position": {
-    "x": 41.62220185888205,
-    "y": 0,
-    "z": 3,
-    "height": 90.483047519308812,
-    "width": 501.27608325697082,
-    "tabOrder": 3
+    "x": 48,
+    "y": 20,
+    "z": 2000,
+    "height": 70,
+    "width": 700,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,7 +22,7 @@
                     "value": "The Census",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "40pt",
+                      "fontSize": "36pt",
                       "color": "#ffffff"
                     }
                   }

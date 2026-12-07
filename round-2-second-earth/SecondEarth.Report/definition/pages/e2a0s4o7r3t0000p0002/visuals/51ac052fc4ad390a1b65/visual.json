@@ -29,7 +29,7 @@
                       }
                     },
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "16pt",
                       "color": "#eef2ff"
                     }
                   }
@@ -40,6 +40,34 @@
         }
       ],
       "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Census Headline"
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Census Headline"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Census Headline"
+          }
+        },
         {
           "properties": {
             "expr": {

@@ -21,7 +21,7 @@ table _Measures
 	measure 'In Zone Planets' =
 			
 			CALCULATE ( [Planets], FactPlanet[HZStatus] = "In zone" )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 93ae5c80-75d1-432d-895e-669d42d80654
 
 	measure '% Transit' =
@@ -262,7 +262,7 @@ table _Measures
 			
 			VAR py = [Peak Year]
 			RETURN CALCULATE ( [Planets], DimYear[Year] = py )
-		formatString: 0
+		formatString: #,0
 		lineageTag: f0bf52dc-cfef-4a75-832b-5560e38c6347
 
 	measure 'Ref Since' = "since " & [First Year]
@@ -292,6 +292,27 @@ table _Measures
 			    "Where in the sky? " & FORMAT ( [Host Stars], "#,0" ) & " host stars, "
 			        & cs & " of them with an Earth-like candidate"
 		lineageTag: 14ccdf31-45ef-4765-b414-51046c6769a5
+
+	measure 'Discovery Subtitle' =
+			
+			VAR snap = MAX ( FactPlanet[SnapshotDate] )
+			RETURN
+			    "Confirmed planets per discovery year, by method · "
+			        & YEAR ( snap ) & " runs only to the data freeze on "
+			        & FORMAT ( snap, "mmm d" )
+		lineageTag: 3ef6109d-3d72-486c-9a8e-d64e73680c54
+
+	measure 'Census Headline' =
+			
+			VAR firstYear = MIN ( FactPlanet[DiscoveryYear] )
+			RETURN
+			    "Since " & firstYear & ", astronomers have confirmed "
+			        & FORMAT ( [Planets], "#,0" ) & " planets around "
+			        & FORMAT ( [Host Stars], "#,0" ) & " stars. The busiest year was "
+			        & [Peak Year] & " with " & FORMAT ( [Peak Year Planets], "#,0" )
+			        & " new worlds, and " & FORMAT ( [% Transit], "0%" )
+			        & " were found by watching a star dim as a planet crosses it."
+		lineageTag: 61e7e2fa-0fe8-4538-a1fd-ed7d452b1275
 
 	column Column
 		formatString: 0
