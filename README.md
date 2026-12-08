@@ -52,7 +52,7 @@ Pillow & Key Group is a fictional hotel company with 165 hotels and four brands.
 
 🪐 **21 of 6,470 planets are worth the telescope's time.**
 
-![Round 2 – both pages](round-2-second-earth/SecondEarth_pages.png)
+![Round 2 – both pages](round-2-second-earth/assets/SecondEarth_pages.png)
 
 🔗 **[View the submission](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/find-us-a-second-earth/5460877)**
 
@@ -63,7 +63,7 @@ Lead analyst for a fictional panel choosing where a future flagship space telesc
 - **Page 2 – The Shortlist:** where should the telescope look first, and why? Built for the Board.
 
 ### Page 1 – The Census
-![The Census](round-2-second-earth/Census.png)
+![The Census](round-2-second-earth/assets/Census.png)
 
 - **6,470 confirmed planets around 4,862 stars** since the first in 1992.
 - **The transit method dominates:** 74.2% of all planets (4,799) were found by watching a star dim.
@@ -71,7 +71,7 @@ Lead analyst for a fictional panel choosing where a future flagship space telesc
 - **A sky map** places every host star by position; 17 of them host an Earth-like candidate.
 
 ### Page 2 – The Shortlist
-![The Shortlist](round-2-second-earth/shortlist.png)
+![The Shortlist](round-2-second-earth/assets/shortlist.png)
 
 - **Only 21 of 6,470 planets are Earth-like candidates** — about 1 in 308. TOI-700 d ranks first.
 - **Honest about certainty:** 9 of the 21 have a size that was *estimated, not measured* — shown as a measured range, not hidden.
@@ -106,11 +106,13 @@ A confirmed planet that is **both** in its star's **habitable zone** and **rocky
 │   └── data/                          dataset location (not committed)
 └── round-2-second-earth/
     ├── SecondEarth.pbip               ← open this in Power BI Desktop
-    ├── SecondEarth.Report/
-    ├── SecondEarth.SemanticModel/
-    ├── SecondEarth_pages.png          both pages, stacked
-    ├── Census.png                     page 1 screenshot
-    ├── shortlist.png                  page 2 screenshot
+    ├── SecondEarth.Report/            report pages and visuals (PBIR)
+    ├── SecondEarth.SemanticModel/     tables, relationships, DAX (TMDL)
+    ├── assets/
+    │   ├── SecondEarth_pages.png      both pages, stacked
+    │   ├── Census.png                 page 1 screenshot
+    │   ├── shortlist.png              page 2 screenshot
+    │   └── icon_*.png                 KPI icons
     └── data/                          dataset location (not committed)
 ```
 
