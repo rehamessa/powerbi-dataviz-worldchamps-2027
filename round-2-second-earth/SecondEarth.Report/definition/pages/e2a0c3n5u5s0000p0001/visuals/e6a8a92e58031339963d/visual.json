@@ -4,7 +4,7 @@
   "position": {
     "x": 34.881451082076111,
     "y": 434.31862809268227,
-    "z": 4000,
+    "z": 5125,
     "height": 608.04607932975523,
     "width": 1149.1347034952219,
     "tabOrder": 3000
@@ -391,6 +391,19 @@
                     }
                   },
                   "Property": "Discovery Subtitle"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stacked column chart of confirmed planets per discovery year from 1992 to 2026, colored by detection method. Transit dominates and peaks in 2016 with about 1,500 planets.'"
                 }
               }
             }

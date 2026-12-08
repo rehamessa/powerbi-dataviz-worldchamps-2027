@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "76bb04d2cbd1131c6051",
   "position": {
-    "x": 48.860845660426754,
-    "y": 244.30422830213379,
-    "z": 0,
-    "height": 819.77641052493777,
-    "width": 1138.2767377929049,
+    "x": 31.304347826086957,
+    "y": 231.65217391304347,
+    "z": 6001,
+    "height": 822.26086956521738,
+    "width": 1137.391304347826,
     "tabOrder": 0
   },
   "visual": {
@@ -422,6 +422,26 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table ranking the 21 Earth-like candidates by Earth Similarity, from TOI-700 d down to GJ 667 C e, with size, size certainty, starlight, distance in light years, and status. The three disputed planets are ranked last.'"
                 }
               }
             }

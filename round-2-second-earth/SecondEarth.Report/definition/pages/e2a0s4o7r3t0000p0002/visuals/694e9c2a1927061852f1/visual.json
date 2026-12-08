@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "694e9c2a1927061852f1",
   "position": {
-    "x": 1216.0921586595105,
-    "y": 825.20539337609648,
-    "z": 1000,
+    "x": 1209.7602659179352,
+    "y": 816.15708862416545,
+    "z": 6508,
     "height": 238.87524545097526,
-    "width": 655.09726403979585,
+    "width": 673.19387354365756,
     "tabOrder": 1000
   },
   "visual": {
@@ -257,6 +257,45 @@
             ]
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -280,6 +319,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Each planet has a size, mass and starlight record · share by data source'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stacked bars showing the data source for each candidate''s mass, size, and starlight: measured, estimated, upper or lower limit, or missing.'"
                 }
               }
             }

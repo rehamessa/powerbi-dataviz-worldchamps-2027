@@ -627,6 +627,19 @@
             }
           }
         }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scatter plot of host stars by sky position, right ascension and declination. Grey dots are host stars; teal diamonds mark the 17 with an Earth-like candidate. The dense cluster at upper right is Kepler''s field of view.'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true

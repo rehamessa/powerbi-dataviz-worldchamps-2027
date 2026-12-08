@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0815be6b1e96b9db960b",
   "position": {
-    "x": 1216.0921586595105,
-    "y": 243.89684513679805,
-    "z": 5000,
-    "height": 560,
-    "width": 655.09726403979585,
+    "x": 1209.7602659179352,
+    "y": 231.63660164943056,
+    "z": 6516,
+    "height": 559.18523366932845,
+    "width": 673.19387354365756,
     "tabOrder": 5000
   },
   "visual": {
@@ -95,6 +95,13 @@
               "expr": {
                 "Literal": {
                   "Value": "20L"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -357,6 +364,19 @@
             "id": "2"
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -434,6 +454,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Bar chart of the 21 Earth-like candidates'' sizes in Earth radii. Yellow bars are estimated sizes with no measurement; teal bars show measured sizes with whiskers for the measurement range. Dashed lines mark Earth''s size and the rocky-planet limit.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bar chart of each candidate''s radius in Earth units with whiskers for the measured range. Teal bars are measured, yellow are estimated. Dashed lines mark Earth at 1.0 and the rocky limit at 1.6.'"
                 }
               }
             }

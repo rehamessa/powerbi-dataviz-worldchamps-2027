@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2dcde4e3a3c6a87bfc28",
   "position": {
-    "x": 48,
+    "x": 39.313649528734125,
     "y": 28,
-    "z": 3000,
+    "z": 7001,
     "height": 79.625081816991752,
     "width": 707.57743160099494,
     "tabOrder": 3000
@@ -22,7 +22,7 @@
                     "value": "The Shortlist",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "40pt",
+                      "fontSize": "36pt",
                       "color": "#ffffff"
                     }
                   }
