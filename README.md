@@ -6,7 +6,7 @@ Each round is a new data challenge: build a Power BI report, tell a clear story 
 | Round | Challenge | My report | Status |
 |---|---|---|---|
 | **1** | 🏨 **Pillow & Key Group** – pick a hotel brand and build a five-year investment strategy | [Goodnight Inn – Full rooms, fading loyalty](#round-1--goodnight-inn-full-rooms-fading-loyalty) | ✅ [Submitted](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/goodnight-inn--full-rooms-fading-loyalty-a-41m-plan-to-win-guests-back/5423007) |
-| **2** | 🪐 **Find Us a Second Earth** – explain the exoplanet census and shortlist where a telescope should look first | [Second Earth](#round-2--find-us-a-second-earth) | 🚧 In progress (closes Dec 9, 2026) |
+| **2** | 🪐 **Find Us a Second Earth** – explain the exoplanet census and shortlist where a telescope should look first | [Second Earth](#round-2--find-us-a-second-earth) | ✅ [Submitted](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/find-us-a-second-earth/5460877) |
 
 ---
 
@@ -50,7 +50,11 @@ Pillow & Key Group is a fictional hotel company with 165 hotels and four brands.
 
 ## Round 2 – Find Us a Second Earth
 
-🚧 *In progress – closes December 9, 2026.*
+🪐 **21 of 6,470 planets are worth the telescope's time.**
+
+![Round 2 – both pages](round-2-second-earth/SecondEarth_pages.png)
+
+🔗 **[View the submission](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/find-us-a-second-earth/5460877)**
 
 ### The challenge
 Lead analyst for a fictional panel choosing where a future flagship space telescope should look first, using real data from the **NASA Exoplanet Archive** (frozen November 15, 2026).
@@ -58,9 +62,33 @@ Lead analyst for a fictional panel choosing where a future flagship space telesc
 - **Page 1 – The Census:** what's out there, and how did we find it? Built for a curious public audience.
 - **Page 2 – The Shortlist:** where should the telescope look first, and why? Built for the Board.
 
-The shortlist must define "Earth-like", rank 5–25 candidates, show how certain the key measurements are, and show how much data is missing and how it was handled.
+### Page 1 – The Census
+![The Census](round-2-second-earth/Census.png)
 
-*Story, screenshots and method will be added here once the report is submitted.*
+- **6,470 confirmed planets around 4,862 stars** since the first in 1992.
+- **The transit method dominates:** 74.2% of all planets (4,799) were found by watching a star dim.
+- **Discovery peaked in 2016** with 1,504 new planets, 95% of them by transit.
+- **A sky map** places every host star by position; 17 of them host an Earth-like candidate.
+
+### Page 2 – The Shortlist
+![The Shortlist](round-2-second-earth/shortlist.png)
+
+- **Only 21 of 6,470 planets are Earth-like candidates** — about 1 in 308. TOI-700 d ranks first.
+- **Honest about certainty:** 9 of the 21 have a size that was *estimated, not measured* — shown as a measured range, not hidden.
+- **Disputed planets are kept but ranked last** instead of being silently dropped.
+- **637 planets (10%)** can't be placed in or out of the habitable zone because key data is missing — left off the shortlist, not ruled out.
+
+### What counts as "Earth-like"?
+A confirmed planet that is **both** in its star's **habitable zone** and **rocky in size** (radius between **0.5 and 1.6 × Earth's**).
+
+### Highlights
+| Feature | What it does |
+|---|---|
+| Definition funnel | Narrows 6,470 planets → 188 in the zone → 21 rocky → 18 undisputed |
+| Certainty chart | Whiskers show each size's measured range; estimated sizes flagged; dashed lines mark Earth (1.0) and the rocky limit (1.6) |
+| Measure-driven narrative | Every number in the text comes from a DAX measure — nothing is typed by hand |
+| Ranking model | Earth Similarity first, confidence as tie-breaker, disputed planets ranked last |
+| Accessibility | WCAG-checked contrast, colour-blind-safe (shape + colour), alt text, tab order |
 
 ---
 
@@ -80,6 +108,9 @@ The shortlist must define "Earth-like", rank 5–25 candidates, show how certain
     ├── SecondEarth.pbip               ← open this in Power BI Desktop
     ├── SecondEarth.Report/
     ├── SecondEarth.SemanticModel/
+    ├── SecondEarth_pages.png          both pages, stacked
+    ├── Census.png                     page 1 screenshot
+    ├── shortlist.png                  page 2 screenshot
     └── data/                          dataset location (not committed)
 ```
 
@@ -96,6 +127,7 @@ Power BI Desktop · DAX · Power Query · SVG · Git
 ## Links
 - 📋 [Official contest page](https://community.fabric.microsoft.com/blog/community_blog/power-bi-dataviz-world-championships-the-road-to-atlanta-starts-here/5380736)
 - 🏆 [Round 1 submission](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/goodnight-inn--full-rooms-fading-loyalty-a-41m-plan-to-win-guests-back/5423007)
+- 🪐 [Round 2 submission](https://community.fabric.microsoft.com/discussions/pbi_contestsgallery/find-us-a-second-earth/5460877)
 - 💼 [LinkedIn – Reham Essa](https://www.linkedin.com/in/reham-essa-/)
 
 ---
