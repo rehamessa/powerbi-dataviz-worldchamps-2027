@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "02b900e1f102f254c0bf",
   "position": {
-    "x": 1216.0921586595105,
-    "y": 30.764236156564994,
-    "z": 2000,
-    "height": 191.82406074093467,
-    "width": 655.09726403979585,
+    "x": 1210.663175808352,
+    "y": 36.193219007723528,
+    "z": 6563,
+    "height": 171.91779028668674,
+    "width": 673.19387354365756,
     "tabOrder": 2000
   },
   "visual": {
@@ -281,7 +281,7 @@
             "sentenceTemplate": {
               "expr": {
                 "Literal": {
-                  "Value": "'Funnel showing how planets pass our Earth-like tests: all confirmed planets, then those in the habitable zone, then rocky size, then not disputed.'"
+                  "Value": "'Funnel showing how 6,470 confirmed planets narrow down: 188 in the habitable zone, 21 of rocky size, and 18 after removing disputed planets.'"
                 }
               }
             }

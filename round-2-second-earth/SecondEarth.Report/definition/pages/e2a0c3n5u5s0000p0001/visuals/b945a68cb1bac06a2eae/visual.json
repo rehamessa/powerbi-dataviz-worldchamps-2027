@@ -6,7 +6,8 @@
     "y": 0,
     "z": 0,
     "height": 177.34677313784528,
-    "width": 1853.092813195444
+    "width": 1853.092813195444,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -475,6 +476,26 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "sentenceTemplate": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Four headline figures: 6,470 confirmed planets, 4,862 host stars, 188 in the habitable zone, and 74.2% found by the transit method.'"
                 }
               }
             }

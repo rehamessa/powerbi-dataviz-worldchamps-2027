@@ -242,14 +242,10 @@ table _Measures
 
 	measure 'Missing Data Note' =
 			
-			VAR _unknown = [Unknown Zone Planets]
-			VAR _share   = DIVIDE ( _unknown, [Planets] )
-			RETURN
-			    FORMAT ( _unknown, "#,0" ) & " planets ("
-			        & FORMAT ( _share, "0%" )
-			        & ") can't be placed in or out of the habitable zone because key data is missing. "
-			        & "We left them off the shortlist instead of ruling them out. "
-			        & "Disputed planets are kept but ranked last, and a blank cell means not reported, not zero."
+			"ⓘ  " &
+			FORMAT ( [Unknown Zone Planets], "#,0" ) & " planets (" &
+			FORMAT ( DIVIDE ( [Unknown Zone Planets], [Planets] ), "0%" ) &
+			") can't be placed in or out of the habitable zone because key data is missing. We left them off the shortlist instead of ruling them out. Disputed planets are kept but ranked last, and a blank cell means not reported, not zero."
 		lineageTag: a7201a56-b1ad-4d31-bd19-c2d5393de8c0
 
 	measure 'Peak Year' =
@@ -313,6 +309,13 @@ table _Measures
 			        & " new worlds, and " & FORMAT ( [% Transit], "0%" )
 			        & " were found by watching a star dim as a planet crosses it."
 		lineageTag: 61e7e2fa-0fe8-4538-a1fd-ed7d452b1275
+
+	measure 'Unknown Zone %' =
+			
+			DIVIDE ( [Unknown Zone Planets], [Planets] )
+		lineageTag: 4efa8fd2-11d3-4aef-acfc-e6cad0b9c1fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Column
 		formatString: 0
